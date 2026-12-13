@@ -1,7 +1,7 @@
 # Ex.No:1(A) INTRODUCTION TO JAVA PROGRAMMING, DATA TYPES, VARIABLES AND OPERATORS
 
 ## QUESTION:
-
+Write a program to print "Hey, my first java program!" using output statement.
 
 ## AIM:
 To write a Java program to print "Hey, my first java program!" using an output statement.
