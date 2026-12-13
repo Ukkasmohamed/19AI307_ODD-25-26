@@ -1,34 +1,16 @@
 # Ex.No:4(D) DESIGN PATTERN -- ABSTRACT FACTORY
 
 ## QUESTION:
-You are asked to simulate a simple Shape Drawing Tool using the Factory Design Pattern in Java.
-
-You will implement a Shape interface with concrete classes for different shapes (Circle, Square, Rectangle). Using a ShapeFactory, your program will take shape names from user input and draw them accordingly. If the shape is unknown, print an error message.
-
-Requirements:
-Create a Shape interface with a draw() method.
-
-Implement Circle, Square, and Rectangle classes that implement Shape and override the draw() method to print a specific message.
-
-Implement a ShapeFactory class that returns the correct shape instance based on input.
-
-In your main method, continuously read shape names from the user (using Scanner) until they type "exit" (case-insensitive).
-
-For each valid shape name, create the shape and call draw().
-
-For invalid shapes, print: Invalid shape: <name>
-
-For example:
+You’re creating a cross-platform UI tool using the Abstract Factory pattern. Implement factories to create Button and Checkbox for "dark" and "light" themes. Let the user choose the theme, then generate UI components and display their types
 
 ## AIM:
-To write a Java program to implement the Factory Design Pattern using a Shape interface and concrete classes Circle, Square and Rectangle to create and draw different shapes based on user input.
-
+To write a Java program to implement the Abstract Factory Design Pattern to create Button and Checkbox components for dark and light themes based on user input.
 ## ALGORITHM :
-1. Start the program and create a Shape interface with a draw() method.
-2. Implement Circle, Square and Rectangle classes that override the draw() method.
-3. Create a ShapeFactory class to return the appropriate shape object based on the input.
-4. Read shape names continuously using Scanner until the user enters "exit". Draw valid shapes and display an error message for invalid shapes.
-5. Stop the program when the user enters "exit".
+1. Start the program and create Button and Checkbox interfaces.
+2. Implement DarkButton, DarkCheckbox, LightButton and LightCheckbox classes.
+3. Create an abstract factory interface with methods to create Button and Checkbox objects.
+4. Implement DarkFactory and LightFactory to generate the respective UI components based on the selected theme.
+5. Get the theme from the user, create the UI components, display their types and stop the program.
 
 ## PROGRAM:
  ```
@@ -40,39 +22,54 @@ RegisterNumber:  212225040245
 
 import java.util.*;
 
-interface Shape{
-    void draw();
+interface Button {
+    void display();
+}
+interface Checkbox {
+    void display();
 }
 
-class Circle implements Shape{
-    public void draw(){
-        System.out.println("Drawing Circle");
+class Lightbutton implements Button{
+    public void display(){
+        System.out.println("Light Button created");
+    }
+}
+class Darkbutton implements Button{
+    public void display(){
+        System.out.println("Dark Button created");
     }
 }
 
-class Square implements Shape{
-    public void draw(){
-        System.out.println("Drawing Square");
+class Lightbox implements Checkbox{
+    public void display(){
+        System.out.println("Light Checkbox created");
+    }
+}
+class Darkbox implements Checkbox{
+    public void display(){
+        System.out.println("Dark Checkbox created");
     }
 }
 
-class Rectangle implements Shape{
-    public void draw(){
-        System.out.println("Drawing Rectangle");
-    }
+interface Uifactory{
+    Button createbutton();
+    Checkbox createbox();
 }
 
-class ShapeFactory{
-    
-    Shape getShape(String name){
-        if (name.equals("circle"))
-            return new Circle();
-        else if (name.equals("square"))
-            return new Square();
-        else if (name.equals("rectangle"))
-            return new Rectangle();
-            
-        return null;
+class Darkfactory implements Uifactory{
+    public Button createbutton(){
+        return new Darkbutton();
+    }
+    public Checkbox createbox(){
+        return new Darkbox();
+    }
+}
+class Lightfactory implements Uifactory{
+    public Button createbutton(){
+        return new Lightbutton();
+    }
+    public Checkbox createbox(){
+        return new Lightbox();
     }
 }
 
@@ -80,33 +77,35 @@ public class Main{
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         
-        ShapeFactory factory = new ShapeFactory();
+        String theme = sc.nextLine().toLowerCase();
         
-        while(true){
-            String name = sc.nextLine().toLowerCase();
-            
-            if(name.equals("exit")){
-                break;
-            }
-            
-            Shape s = factory.getShape(name);
-            
-            if (s == null){
-                System.out.println("Invalid shape: " + name);
-            }
-            else {
-                s.draw();
-            }
+        Uifactory factory;
+        
+        if(theme.equals("dark")){
+            factory = new Darkfactory();
         }
+        else if (theme.equals("light")){
+            factory = new Lightfactory();
+        }
+        else{
+            System.out.println("Invalid theme");
+            return;
+        }
+        
+        Button b = factory.createbutton();
+        Checkbox c = factory.createbox();
+        
+        b.display();
+        c.display();
     }
 }
 ```
  
 ## OUTPUT:
+ 
 
-
-<img width="555" height="382" alt="image" src="https://github.com/user-attachments/assets/ed5f7bf0-6316-4d47-8503-c28b064bb7ec" />
+<img width="512" height="240" alt="image" src="https://github.com/user-attachments/assets/8885bc0b-9b15-4f19-9aaa-2d9f7e6f31ce" />
 
 
 ## RESULT:
-Thus, the Java program to implement the Factory Design Pattern using the Shape interface and ShapeFactory class was executed successfully.
+Thus, the Java program to implement the Abstract Factory Design Pattern for creating Button and Checkbox components using dark and light themes was executed successfully.
