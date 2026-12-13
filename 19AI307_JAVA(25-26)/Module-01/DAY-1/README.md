@@ -18,8 +18,8 @@ To write a Java program to print "Hey, my first java program!" using an output s
  ```
 /*
 Program to implement variables and Operators using Java
-Developed by: 
-RegisterNumber:  
+Developed by: Mohamed Ukkas R
+RegisterNumber:  212225040245
 */
 
 class prog{
